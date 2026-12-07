@@ -1,0 +1,71 @@
+{
+  "id": "b0f8cced",
+  "fecha": "2026-12-07T15:00:47",
+  "solicitud": "Analiza estas reseñas de mis audífonos:\n1. Llegaron rotos, el lado izquierdo no suena.\n2. Excelente sonido y muy cómodos, los recomiendo.\n3. Tardó tres semanas en llegar y la caja venía aplastada.\n4. Uno de los audífonos dejó de funcionar a los dos días.\n5. Muy buena relación calidad precio.",
+  "ruta": "analizar_varias",
+  "motivo_ruta": "La solicitud contiene cinco reseñas de clientes para ser analizadas.",
+  "llamadas_herramientas": 1,
+  "pasos": [
+    {
+      "n": 1,
+      "tipo": "validacion",
+      "nombre": "validar entrada",
+      "salida": "ok (292 caracteres)"
+    },
+    {
+      "n": 2,
+      "tipo": "llm",
+      "nombre": "router: identificar intención",
+      "salida": {
+        "ruta": "analizar_varias",
+        "motivo": "La solicitud contiene cinco reseñas de clientes para ser analizadas.",
+        "resenas": [
+          "Llegaron rotos, el lado izquierdo no suena.",
+          "Excelente sonido y muy cómodos, los recomiendo.",
+          "Tardó tres semanas en llegar y la caja venía aplastada.",
+          "Uno de los audífonos dejó de funcionar a los dos días.",
+          "Muy buena relación calidad precio."
+        ],
+        "mensaje": ""
+      },
+      "ms": 6249
+    },
+    {
+      "n": 3,
+      "tipo": "validacion",
+      "nombre": "validar decisión del router",
+      "salida": {
+        "ruta_final": "analizar_varias",
+        "resenas_aceptadas": 5,
+        "correcciones": []
+      }
+    },
+    {
+      "n": 4,
+      "tipo": "herramienta",
+      "nombre": "clasificar_resenas",
+      "entrada": {
+        "textos": [
+          "Llegaron rotos, el lado izquierdo no suena.",
+          "Excelente sonido y muy cómodos, los recomiendo.",
+          "Tardó tres semanas en llegar y la caja venía aplastada.",
+          "Uno de los audífonos dejó de funcionar a los dos días.",
+          "Muy buena relación calidad precio."
+        ]
+      },
+      "ms": 2034,
+      "error": "No hay conexión con el clasificador en http://127.0.0.1:8999 (ConnectError)."
+    },
+    {
+      "n": 5,
+      "tipo": "error",
+      "nombre": "respuesta de error al usuario",
+      "salida": "El servicio de clasificación de CritiqAI no está disponible en este momento, así que no puedo analizar las reseñas. Verifica que la API del clasificador esté encendida e inténtalo de nuevo.",
+      "error": "No hay conexión con el clasificador en http://127.0.0.1:8999 (ConnectError)."
+    }
+  ],
+  "respuesta": "El servicio de clasificación de CritiqAI no está disponible en este momento, así que no puedo analizar las reseñas. Verifica que la API del clasificador esté encendida e inténtalo de nuevo.",
+  "error": "No hay conexión con el clasificador en http://127.0.0.1:8999 (ConnectError).",
+  "registro": "20261207-150047-b0f8cced.json",
+  "clasificacion": null
+}

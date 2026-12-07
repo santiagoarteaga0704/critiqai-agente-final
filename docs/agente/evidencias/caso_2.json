@@ -1,0 +1,133 @@
+{
+  "id": "c4576765",
+  "fecha": "2026-12-07T14:59:51",
+  "solicitud": "Un cliente me dejó esto: \"La talla no corresponde, pedí M y me llegó una XL. Nadie responde los mensajes.\"",
+  "ruta": "analizar_una",
+  "motivo_ruta": "La solicitud contiene exactamente una reseña de un cliente sobre un producto.",
+  "llamadas_herramientas": 1,
+  "pasos": [
+    {
+      "n": 1,
+      "tipo": "validacion",
+      "nombre": "validar entrada",
+      "salida": "ok (106 caracteres)"
+    },
+    {
+      "n": 2,
+      "tipo": "llm",
+      "nombre": "router: identificar intención",
+      "salida": {
+        "ruta": "analizar_una",
+        "motivo": "La solicitud contiene exactamente una reseña de un cliente sobre un producto.",
+        "resenas": [
+          "La talla no corresponde, pedí M y me llegó una XL. Nadie responde los mensajes."
+        ],
+        "mensaje": ""
+      },
+      "ms": 982
+    },
+    {
+      "n": 3,
+      "tipo": "validacion",
+      "nombre": "validar decisión del router",
+      "salida": {
+        "ruta_final": "analizar_una",
+        "resenas_aceptadas": 1,
+        "correcciones": []
+      }
+    },
+    {
+      "n": 4,
+      "tipo": "herramienta",
+      "nombre": "clasificar_resenas",
+      "entrada": {
+        "textos": [
+          "La talla no corresponde, pedí M y me llegó una XL. Nadie responde los mensajes."
+        ]
+      },
+      "salida": {
+        "total": 1,
+        "resumen": {
+          "negativo": 1,
+          "positivo": 0
+        },
+        "predicciones": [
+          {
+            "n": 1,
+            "sentimiento": "negativo",
+            "confianza": 0.9819
+          }
+        ]
+      },
+      "ms": 48
+    },
+    {
+      "n": 5,
+      "tipo": "llm",
+      "nombre": "cadena 1/2: extraer temas",
+      "salida": {
+        "temas": [
+          {
+            "tema": "talla incorrecta recibida",
+            "tipo": "queja",
+            "resenas": [
+              1
+            ]
+          },
+          {
+            "tema": "falta de respuesta a mensajes",
+            "tipo": "queja",
+            "resenas": [
+              1
+            ]
+          }
+        ]
+      },
+      "ms": 1027
+    },
+    {
+      "n": 6,
+      "tipo": "llm",
+      "nombre": "cadena 2/2: redactar respuesta al cliente",
+      "entrada": {
+        "sentimiento": "negativo",
+        "confianza": 0.9819,
+        "temas": [
+          {
+            "tema": "talla incorrecta recibida",
+            "tipo": "queja",
+            "resenas": [
+              1
+            ]
+          },
+          {
+            "tema": "falta de respuesta a mensajes",
+            "tipo": "queja",
+            "resenas": [
+              1
+            ]
+          }
+        ]
+      },
+      "salida": "**Resultado:** Reseña negativa (Confianza: 98.19%).\n**De qué habla:** El cliente expresa su inconformidad por haber recibido una talla incorrecta y por la falta de respuesta a sus mensajes.\n**Respuesta sugerida al cliente:** Lamentamos mucho los inconvenientes con tu pedido y la falta de comunicación previa. Nos importa mucho resolver esto, por favor contáctanos directamente para gestionar el cambio de talla de inmediato. ¡Estamos para ayudarte!",
+      "ms": 957
+    }
+  ],
+  "respuesta": "**Resultado:** Reseña negativa (Confianza: 98.19%).\n**De qué habla:** El cliente expresa su inconformidad por haber recibido una talla incorrecta y por la falta de respuesta a sus mensajes.\n**Respuesta sugerida al cliente:** Lamentamos mucho los inconvenientes con tu pedido y la falta de comunicación previa. Nos importa mucho resolver esto, por favor contáctanos directamente para gestionar el cambio de talla de inmediato. ¡Estamos para ayudarte!",
+  "error": null,
+  "registro": "20261207-145951-c4576765.json",
+  "clasificacion": {
+    "total": 1,
+    "resumen": {
+      "negativo": 1,
+      "positivo": 0
+    },
+    "predicciones": [
+      {
+        "texto": "La talla no corresponde, pedí M y me llegó una XL. Nadie responde los mensajes.",
+        "sentimiento": "negativo",
+        "confianza": 0.9819
+      }
+    ]
+  }
+}

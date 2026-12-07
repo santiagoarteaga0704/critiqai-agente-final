@@ -1,0 +1,32 @@
+{
+  "id": "0b96cec5",
+  "fecha": "2026-12-07T15:00:28",
+  "solicitud": "Recomiéndame una laptop para programar",
+  "ruta": "fuera_de_alcance",
+  "motivo_ruta": "La solicitud pide una recomendación de compra en lugar de analizar reseñas de productos.",
+  "llamadas_herramientas": 0,
+  "pasos": [
+    {
+      "n": 1,
+      "tipo": "validacion",
+      "nombre": "validar entrada",
+      "salida": "ok (38 caracteres)"
+    },
+    {
+      "n": 2,
+      "tipo": "llm",
+      "nombre": "router: identificar intención",
+      "salida": {
+        "ruta": "fuera_de_alcance",
+        "motivo": "La solicitud pide una recomendación de compra en lugar de analizar reseñas de productos.",
+        "resenas": [],
+        "mensaje": "Lo siento, no puedo recomendar productos, pero sí puedo ayudarte a analizar reseñas de clientes sobre artículos específicos."
+      },
+      "ms": 3997
+    }
+  ],
+  "respuesta": "Lo siento, no puedo recomendar productos, pero sí puedo ayudarte a analizar reseñas de clientes sobre artículos específicos.",
+  "error": null,
+  "registro": "20261207-150028-0b96cec5.json",
+  "clasificacion": null
+}

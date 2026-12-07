@@ -1,0 +1,32 @@
+{
+  "id": "f15a96ca",
+  "fecha": "2026-12-07T15:00:09",
+  "solicitud": "Analiza las reseñas de mi producto",
+  "ruta": "pedir_info",
+  "motivo_ruta": "El usuario quiere analizar reseñas pero no incluy3 ninguna en su solicitud.",
+  "llamadas_herramientas": 0,
+  "pasos": [
+    {
+      "n": 1,
+      "tipo": "validacion",
+      "nombre": "validar entrada",
+      "salida": "ok (34 caracteres)"
+    },
+    {
+      "n": 2,
+      "tipo": "llm",
+      "nombre": "router: identificar intención",
+      "salida": {
+        "ruta": "pedir_info",
+        "motivo": "El usuario quiere analizar reseñas pero no incluy3 ninguna en su solicitud.",
+        "resenas": [],
+        "mensaje": "Por favor, proporciona las reseñas de los clientes que deseas que analice para poder ayudarte."
+      },
+      "ms": 3948
+    }
+  ],
+  "respuesta": "Por favor, proporciona las reseñas de los clientes que deseas que analice para poder ayudarte.",
+  "error": null,
+  "registro": "20261207-150009-f15a96ca.json",
+  "clasificacion": null
+}

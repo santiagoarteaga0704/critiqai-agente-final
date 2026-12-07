@@ -1,0 +1,214 @@
+{
+  "id": "2f8c8c91",
+  "fecha": "2026-12-07T14:59:24",
+  "solicitud": "Analiza estas reseñas de mis audífonos:\n1. Llegaron rotos, el lado izquierdo no suena.\n2. Excelente sonido y muy cómodos, los recomiendo.\n3. Tardó tres semanas en llegar y la caja venía aplastada.\n4. Uno de los audífonos dejó de funcionar a los dos días.\n5. Muy buena relación calidad precio.",
+  "ruta": "analizar_varias",
+  "motivo_ruta": "La solicitud contiene cinco reseñas diferentes de clientes sobre los audífonos para ser analizadas.",
+  "llamadas_herramientas": 1,
+  "pasos": [
+    {
+      "n": 1,
+      "tipo": "validacion",
+      "nombre": "validar entrada",
+      "salida": "ok (292 caracteres)"
+    },
+    {
+      "n": 2,
+      "tipo": "llm",
+      "nombre": "router: identificar intención",
+      "salida": {
+        "ruta": "analizar_varias",
+        "motivo": "La solicitud contiene cinco reseñas diferentes de clientes sobre los audífonos para ser analizadas.",
+        "resenas": [
+          "Llegaron rotos, el lado izquierdo no suena.",
+          "Excelente sonido y muy cómodos, los recomiendo.",
+          "Tardó tres semanas en llegar y la caja venía aplastada.",
+          "Uno de los audífonos dejó de funcionar a los dos días.",
+          "Muy buena relación calidad precio."
+        ],
+        "mensaje": ""
+      },
+      "ms": 1091
+    },
+    {
+      "n": 3,
+      "tipo": "validacion",
+      "nombre": "validar decisión del router",
+      "salida": {
+        "ruta_final": "analizar_varias",
+        "resenas_aceptadas": 5,
+        "correcciones": []
+      }
+    },
+    {
+      "n": 4,
+      "tipo": "herramienta",
+      "nombre": "clasificar_resenas",
+      "entrada": {
+        "textos": [
+          "Llegaron rotos, el lado izquierdo no suena.",
+          "Excelente sonido y muy cómodos, los recomiendo.",
+          "Tardó tres semanas en llegar y la caja venía aplastada.",
+          "Uno de los audífonos dejó de funcionar a los dos días.",
+          "Muy buena relación calidad precio."
+        ]
+      },
+      "salida": {
+        "total": 5,
+        "resumen": {
+          "negativo": 3,
+          "positivo": 2
+        },
+        "predicciones": [
+          {
+            "n": 1,
+            "sentimiento": "negativo",
+            "confianza": 0.9906
+          },
+          {
+            "n": 2,
+            "sentimiento": "positivo",
+            "confianza": 0.9999
+          },
+          {
+            "n": 3,
+            "sentimiento": "negativo",
+            "confianza": 0.9589
+          },
+          {
+            "n": 4,
+            "sentimiento": "negativo",
+            "confianza": 0.9946
+          },
+          {
+            "n": 5,
+            "sentimiento": "positivo",
+            "confianza": 0.9946
+          }
+        ]
+      },
+      "ms": 100
+    },
+    {
+      "n": 5,
+      "tipo": "llm",
+      "nombre": "cadena 1/2: extraer temas",
+      "salida": {
+        "temas": [
+          {
+            "tema": "producto defectuoso o roto",
+            "tipo": "queja",
+            "resenas": [
+              1,
+              4
+            ]
+          },
+          {
+            "tema": "envío lento o mal estado",
+            "tipo": "queja",
+            "resenas": [
+              3
+            ]
+          },
+          {
+            "tema": "excelente sonido y comodidad",
+            "tipo": "elogio",
+            "resenas": [
+              2
+            ]
+          },
+          {
+            "tema": "buena relación calidad precio",
+            "tipo": "elogio",
+            "resenas": [
+              5
+            ]
+          }
+        ]
+      },
+      "ms": 5832
+    },
+    {
+      "n": 6,
+      "tipo": "llm",
+      "nombre": "cadena 2/2: redactar informe",
+      "entrada": {
+        "total": 5,
+        "conteos": {
+          "negativo": 3,
+          "positivo": 2
+        },
+        "temas": [
+          {
+            "tema": "producto defectuoso o roto",
+            "tipo": "queja",
+            "resenas": [
+              1,
+              4
+            ]
+          },
+          {
+            "tema": "envío lento o mal estado",
+            "tipo": "queja",
+            "resenas": [
+              3
+            ]
+          },
+          {
+            "tema": "excelente sonido y comodidad",
+            "tipo": "elogio",
+            "resenas": [
+              2
+            ]
+          },
+          {
+            "tema": "buena relación calidad precio",
+            "tipo": "elogio",
+            "resenas": [
+              5
+            ]
+          }
+        ]
+      },
+      "salida": "**Resultado:** 3 de 5 reseñas son negativas.\n**Quejas principales:**\n* Producto defectuoso o roto (reseñas 1, 4)\n* Envío lento o mal estado (reseña 3)\n**Lo que valoran:**\n* Excelente sonido y comodidad (reseña 2)\n* Buena relación calidad precio (reseña 5)\n**Recomendación:** Revisa los controles de calidad antes de empaquetar y cambia de proveedor de envíos para evitar que los productos lleguen rotos o tarde.",
+      "ms": 4267
+    }
+  ],
+  "respuesta": "**Resultado:** 3 de 5 reseñas son negativas.\n**Quejas principales:**\n* Producto defectuoso o roto (reseñas 1, 4)\n* Envío lento o mal estado (reseña 3)\n**Lo que valoran:**\n* Excelente sonido y comodidad (reseña 2)\n* Buena relación calidad precio (reseña 5)\n**Recomendación:** Revisa los controles de calidad antes de empaquetar y cambia de proveedor de envíos para evitar que los productos lleguen rotos o tarde.",
+  "error": null,
+  "registro": "20261207-145924-2f8c8c91.json",
+  "clasificacion": {
+    "total": 5,
+    "resumen": {
+      "negativo": 3,
+      "positivo": 2
+    },
+    "predicciones": [
+      {
+        "texto": "Llegaron rotos, el lado izquierdo no suena.",
+        "sentimiento": "negativo",
+        "confianza": 0.9906
+      },
+      {
+        "texto": "Excelente sonido y muy cómodos, los recomiendo.",
+        "sentimiento": "positivo",
+        "confianza": 0.9999
+      },
+      {
+        "texto": "Tardó tres semanas en llegar y la caja venía aplastada.",
+        "sentimiento": "negativo",
+        "confianza": 0.9589
+      },
+      {
+        "texto": "Uno de los audífonos dejó de funcionar a los dos días.",
+        "sentimiento": "negativo",
+        "confianza": 0.9946
+      },
+      {
+        "texto": "Muy buena relación calidad precio.",
+        "sentimiento": "positivo",
+        "confianza": 0.9946
+      }
+    ]
+  }
+}
