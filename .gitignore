@@ -33,3 +33,7 @@ frontend/dist/
 *.db
 *.sqlite
 *.sqlite3
+
+# Agente: clave de Gemini y registros de ejecución
+.env
+registros/
