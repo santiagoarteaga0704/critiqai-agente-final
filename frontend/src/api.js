@@ -1,12 +1,16 @@
 // Cliente de la API. En desarrollo Vite reenvía /api a FastAPI (vite.config.js);
 // en producción la misma FastAPI sirve este frontend, así que la ruta es relativa.
 
-async function pedir(ruta, opciones = {}) {
+// El agente corre aparte (puerto 8001). En desarrollo Vite lo reenvía; si el frontend
+// lo sirve la API del clasificador (puerto 8000), se llama directo al 8001.
+const AGENTE = import.meta.env.VITE_AGENTE_URL ?? (import.meta.env.DEV ? "" : "http://127.0.0.1:8001");
+
+async function pedir(ruta, opciones = {}, sinConexion = "No hay conexión con la API. Levanta el backend con: uvicorn api.main:app") {
   let respuesta;
   try {
     respuesta = await fetch(ruta, opciones);
   } catch {
-    throw new Error("No hay conexión con la API. Levanta el backend con: uvicorn api.main:app");
+    throw new Error(sinConexion);
   }
   const cuerpo = await respuesta.json().catch(() => ({}));
   if (!respuesta.ok) {
@@ -35,6 +39,8 @@ export const api = {
   historial: (limite = 50) => pedir(`/api/history?limite=${limite}`),
   feedback: (id, acertado) => pedir("/api/feedback", json({ id, acertado })),
   limpiarHistorial: () => pedir("/api/history", { method: "DELETE" }),
+  agente: (mensaje) =>
+    pedir(`${AGENTE}/agente/consultar`, json({ mensaje }), "No hay conexión con el agente. Levántalo con: uvicorn agente.main:app --port 8001"),
 };
 
 export const porcentaje = (valor, decimales = 1) => `${(valor * 100).toFixed(decimales)} %`;

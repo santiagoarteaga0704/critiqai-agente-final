@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api.js";
+import Agente from "./componentes/Agente.jsx";
 import Analizar from "./componentes/Analizar.jsx";
 import Archivo from "./componentes/Archivo.jsx";
 import Historial from "./componentes/Historial.jsx";
@@ -10,6 +11,7 @@ const VISTAS = [
   { id: "archivo", nombre: "Analizar un archivo" },
   { id: "historial", nombre: "Historial de análisis" },
   { id: "modelo", nombre: "Cómo se entrenó" },
+  { id: "agente", nombre: "Agente IA" },
 ];
 
 function Estado({ estado }) {
@@ -57,6 +59,7 @@ export default function App() {
         {vista === "archivo" && <Archivo />}
         {vista === "historial" && <Historial />}
         {vista === "modelo" && <Modelo />}
+        {vista === "agente" && <Agente />}
       </main>
 
       <footer className="pie">
