@@ -6,6 +6,57 @@ pesaron en la decisión.
 
 Proyecto integrador del primer parcial de **Tópicos y Programación Avanzada**.
 
+## Proyecto final: agente de IA
+
+Este repositorio individual agrega un **agente de IA** sobre CritiqAI. El vendedor pega las
+reseñas de un producto y el agente devuelve un informe con cuántas son negativas (según el
+modelo del primer parcial), las quejas y los elogios citando cada reseña y una recomendación.
+Con una sola reseña, sugiere qué responderle al cliente.
+
+- **Proyecto base:** tag [`entrega-final`](https://github.com/NowIose/Proyecto-Topicos-modelo-de-lenguaje-que-clasificador-de-emociones/tree/entrega-final)
+  (commit `3045eda`) del repositorio grupal. Los commits posteriores son del agente.
+- **Patrones:** 7 · Router y especialistas (`agente/router.py`) y 4 · Prompt chaining (`agente/cadena.py`).
+- **Herramienta:** la API del parcial (`POST /api/predict/lote`), llamada por HTTP desde `agente/herramientas.py`.
+- **Modelo de lenguaje:** Gemini 3.5 Flash-Lite (Google AI Studio, capa gratuita).
+- **Informe técnico:** [`docs/agente/informe_agente.md`](docs/agente/informe_agente.md), con el diagrama,
+  la justificación de los patrones, la matriz de pruebas y la declaración de uso de IA.
+
+```
+React (pestaña «Agente IA») ──► Agente, puerto 8001 ──► Gemini (router + cadena)
+                                        └──────────► API del parcial, puerto 8000 ──► modelo .joblib
+```
+
+### Configurar y ejecutar el agente
+
+Después de la [instalación](#instalación-desde-cero):
+
+1. Saca una clave gratis en <https://aistudio.google.com/apikey>.
+2. Copia `.env.example` a `.env` y pega la clave en `GEMINI_API_KEY`.
+3. Levanta los tres procesos, cada uno en su terminal:
+
+```bash
+uvicorn api.main:app --port 8000          # 1. clasificador del primer parcial
+uvicorn agente.main:app --port 8001       # 2. agente
+cd frontend && npm run dev                # 3. frontend -> http://localhost:5173/?vista=agente
+```
+
+En la pestaña **Agente IA** están los botones de los casos de prueba. A la derecha del chat se ve
+la traza: la ruta que eligió el router, cada llamada al modelo y a la herramienta, sus resultados y
+el archivo de registro (`registros/*.json`). Para el caso de fallo, cierra la terminal 1 y vuelve a
+enviar las reseñas.
+
+```bash
+python -m scripts.casos_agente     # corre los 5 casos y guarda docs/agente/evidencias/
+pytest tests/agente                # pruebas del agente (sin internet: Gemini y la API simulados)
+```
+
+| Variable (`.env`) | Por defecto | Para qué |
+|---|---|---|
+| `GEMINI_API_KEY` | — | Clave de Google AI Studio (obligatoria) |
+| `GEMINI_MODELO` | `gemini-3.5-flash-lite` | Modelo de lenguaje |
+| `GEMINI_RAZONAMIENTO` | `low` | Razonamiento interno del modelo: `minimal`, `low`, `medium` o `high` |
+| `CLASIFICADOR_URL` | `http://127.0.0.1:8000` | Dónde está la API del primer parcial |
+
 | Capa | Tecnología | Dónde |
 |---|---|---|
 | Datos y EDA | pandas, notebook | `data/`, `notebooks/`, `scripts/` |
@@ -41,8 +92,8 @@ reimplementa ningún paso.
 Requisitos: **Python 3.11** y **Node.js 18 o superior**.
 
 ```bash
-git clone https://github.com/NowIose/Proyecto-Topicos-modelo-de-lenguaje-que-clasificador-de-emociones.git
-cd Proyecto-Topicos-modelo-de-lenguaje-que-clasificador-de-emociones
+git clone https://github.com/santiagoarteaga0704/critiqai-agente.git
+cd critiqai-agente
 
 # Entorno de Python
 python -m venv .venv
@@ -104,8 +155,9 @@ métricas. Después de reentrenar, reinicia `uvicorn` para que cargue el modelo 
 pytest
 ```
 
-Hay 234 pruebas: NLP (`tests/test_nlp.py`, `tests/test_preprocesador.py`), ML
-(`tests/ml/`, incluido el entrenamiento de punta a punta) y API (`tests/api/`).
+Hay 248 pruebas: NLP (`tests/test_nlp.py`, `tests/test_preprocesador.py`), ML
+(`tests/ml/`, incluido el entrenamiento de punta a punta), API (`tests/api/`) y agente
+(`tests/agente/`).
 
 ## Endpoints
 
@@ -143,12 +195,13 @@ curl -X POST http://localhost:8000/api/predict \
 ## Estructura
 
 ```
+├── agente/              # agente de IA: router, cadena, herramienta, cliente de Gemini, registro
 ├── api/                 # FastAPI: main.py (endpoints), esquemas.py (validación), servicio.py (modelo)
 ├── artifacts/           # modelo_sentimientos.joblib, metricas_modelo.json, comparacion_modelos.csv
 ├── db/                  # SQLite para historial persistente y feedback (database.py)
 ├── config/ml.yaml       # rutas, semilla, parámetros de NLP y TF-IDF
 ├── data/                # raw/ (Hugging Face), processed/ (train/test 80/20), features/
-├── docs/                # informe técnico y planes de cada módulo
+├── docs/                # informe técnico, planes de cada módulo y docs/agente/ (informe del agente)
 ├── frontend/            # React + Vite
 ├── notebooks/           # análisis exploratorio
 ├── scripts/             # preparación del dataset y extracción de features
