@@ -1,9 +1,9 @@
 {
-  "id": "2f8c8c91",
-  "fecha": "2026-12-07T14:59:24",
+  "id": "d6b2d1e7",
+  "fecha": "2026-12-08T11:50:24",
   "solicitud": "Analiza estas reseñas de mis audífonos:\n1. Llegaron rotos, el lado izquierdo no suena.\n2. Excelente sonido y muy cómodos, los recomiendo.\n3. Tardó tres semanas en llegar y la caja venía aplastada.\n4. Uno de los audífonos dejó de funcionar a los dos días.\n5. Muy buena relación calidad precio.",
   "ruta": "analizar_varias",
-  "motivo_ruta": "La solicitud contiene cinco reseñas diferentes de clientes sobre los audífonos para ser analizadas.",
+  "motivo_ruta": "El mensaje contiene cinco reseñas distintas, por lo que corresponde al análisis de varias reseñas.",
   "llamadas_herramientas": 1,
   "pasos": [
     {
@@ -18,7 +18,7 @@
       "nombre": "router: identificar intención",
       "salida": {
         "ruta": "analizar_varias",
-        "motivo": "La solicitud contiene cinco reseñas diferentes de clientes sobre los audífonos para ser analizadas.",
+        "motivo": "El mensaje contiene cinco reseñas distintas, por lo que corresponde al análisis de varias reseñas.",
         "resenas": [
           "Llegaron rotos, el lado izquierdo no suena.",
           "Excelente sonido y muy cómodos, los recomiendo.",
@@ -28,7 +28,7 @@
         ],
         "mensaje": ""
       },
-      "ms": 1091
+      "ms": 1266
     },
     {
       "n": 3,
@@ -87,7 +87,7 @@
           }
         ]
       },
-      "ms": 100
+      "ms": 136
     },
     {
       "n": 5,
@@ -96,18 +96,10 @@
       "salida": {
         "temas": [
           {
-            "tema": "producto defectuoso o roto",
+            "tema": "producto llegó roto",
             "tipo": "queja",
             "resenas": [
-              1,
-              4
-            ]
-          },
-          {
-            "tema": "envío lento o mal estado",
-            "tipo": "queja",
-            "resenas": [
-              3
+              1
             ]
           },
           {
@@ -115,6 +107,27 @@
             "tipo": "elogio",
             "resenas": [
               2
+            ]
+          },
+          {
+            "tema": "envío lento",
+            "tipo": "queja",
+            "resenas": [
+              3
+            ]
+          },
+          {
+            "tema": "caja aplastada",
+            "tipo": "queja",
+            "resenas": [
+              3
+            ]
+          },
+          {
+            "tema": "audífono dejó de funcionar",
+            "tipo": "queja",
+            "resenas": [
+              4
             ]
           },
           {
@@ -126,7 +139,7 @@
           }
         ]
       },
-      "ms": 5832
+      "ms": 1491
     },
     {
       "n": 6,
@@ -140,18 +153,10 @@
         },
         "temas": [
           {
-            "tema": "producto defectuoso o roto",
+            "tema": "producto llegó roto",
             "tipo": "queja",
             "resenas": [
-              1,
-              4
-            ]
-          },
-          {
-            "tema": "envío lento o mal estado",
-            "tipo": "queja",
-            "resenas": [
-              3
+              1
             ]
           },
           {
@@ -159,6 +164,27 @@
             "tipo": "elogio",
             "resenas": [
               2
+            ]
+          },
+          {
+            "tema": "envío lento",
+            "tipo": "queja",
+            "resenas": [
+              3
+            ]
+          },
+          {
+            "tema": "caja aplastada",
+            "tipo": "queja",
+            "resenas": [
+              3
+            ]
+          },
+          {
+            "tema": "audífono dejó de funcionar",
+            "tipo": "queja",
+            "resenas": [
+              4
             ]
           },
           {
@@ -170,13 +196,13 @@
           }
         ]
       },
-      "salida": "**Resultado:** 3 de 5 reseñas son negativas.\n**Quejas principales:**\n* Producto defectuoso o roto (reseñas 1, 4)\n* Envío lento o mal estado (reseña 3)\n**Lo que valoran:**\n* Excelente sonido y comodidad (reseña 2)\n* Buena relación calidad precio (reseña 5)\n**Recomendación:** Revisa los controles de calidad antes de empaquetar y cambia de proveedor de envíos para evitar que los productos lleguen rotos o tarde.",
-      "ms": 4267
+      "salida": "**Resultado:** 3 de 5 reseñas son negativas.  \n\n**Quejas principales:**  \n- Producto llegó roto (reseña 1)  \n- Envío lento (reseña 3)  \n- Caja aplastada (reseña 3)  \n- Audífono dejó de funcionar (reseña 4)  \n\n**Lo que valoran:**  \n- Excelente sonido y comodidad (reseña 2)  \n- Buena relación calidad‑precio (reseña 5)  \n\n**Recomendación:** Mejorar el embalaje y acelerar el proceso de envío para evitar productos dañados y demoras. Implementar controles de calidad antes del despacho.",
+      "ms": 1232
     }
   ],
-  "respuesta": "**Resultado:** 3 de 5 reseñas son negativas.\n**Quejas principales:**\n* Producto defectuoso o roto (reseñas 1, 4)\n* Envío lento o mal estado (reseña 3)\n**Lo que valoran:**\n* Excelente sonido y comodidad (reseña 2)\n* Buena relación calidad precio (reseña 5)\n**Recomendación:** Revisa los controles de calidad antes de empaquetar y cambia de proveedor de envíos para evitar que los productos lleguen rotos o tarde.",
+  "respuesta": "**Resultado:** 3 de 5 reseñas son negativas.  \n\n**Quejas principales:**  \n- Producto llegó roto (reseña 1)  \n- Envío lento (reseña 3)  \n- Caja aplastada (reseña 3)  \n- Audífono dejó de funcionar (reseña 4)  \n\n**Lo que valoran:**  \n- Excelente sonido y comodidad (reseña 2)  \n- Buena relación calidad‑precio (reseña 5)  \n\n**Recomendación:** Mejorar el embalaje y acelerar el proceso de envío para evitar productos dañados y demoras. Implementar controles de calidad antes del despacho.",
   "error": null,
-  "registro": "20261207-145924-2f8c8c91.json",
+  "registro": "20261208-115024-d6b2d1e7.json",
   "clasificacion": {
     "total": 5,
     "resumen": {

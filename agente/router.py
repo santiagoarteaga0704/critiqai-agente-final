@@ -17,7 +17,7 @@ from difflib import SequenceMatcher
 from typing import List, Optional
 
 from agente.config import MAX_RESENAS
-from agente.llm import ClienteGemini
+from agente.llm import ClienteConRespaldo
 from agente.registro import Traza
 
 RUTAS = ("analizar_varias", "analizar_una", "pedir_info", "fuera_de_alcance")
@@ -92,7 +92,7 @@ def _ubicar_en_solicitud(resena: str, solicitud: str) -> Optional[str]:
     return solicitud[inicio:fin].strip(" \"'“”«»")
 
 
-def decidir_ruta(solicitud: str, llm: ClienteGemini, traza: Traza) -> Decision:
+def decidir_ruta(solicitud: str, llm: ClienteConRespaldo, traza: Traza) -> Decision:
     inicio = time.perf_counter()
     salida = llm.generar(INSTRUCCIONES, solicitud, ESQUEMA)
     traza.paso("llm", "router: identificar intención", salida=salida, inicio=inicio)

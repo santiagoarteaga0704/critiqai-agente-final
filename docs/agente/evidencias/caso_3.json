@@ -1,9 +1,9 @@
 {
-  "id": "f15a96ca",
-  "fecha": "2026-12-07T15:00:09",
+  "id": "e3444e02",
+  "fecha": "2026-12-08T11:51:04",
   "solicitud": "Analiza las reseñas de mi producto",
   "ruta": "pedir_info",
-  "motivo_ruta": "El usuario quiere analizar reseñas pero no incluy3 ninguna en su solicitud.",
+  "motivo_ruta": "El usuario solicita análisis pero no incluye ninguna reseña para analizar",
   "llamadas_herramientas": 0,
   "pasos": [
     {
@@ -18,15 +18,15 @@
       "nombre": "router: identificar intención",
       "salida": {
         "ruta": "pedir_info",
-        "motivo": "El usuario quiere analizar reseñas pero no incluy3 ninguna en su solicitud.",
+        "motivo": "El usuario solicita análisis pero no incluye ninguna reseña para analizar",
         "resenas": [],
-        "mensaje": "Por favor, proporciona las reseñas de los clientes que deseas que analice para poder ayudarte."
+        "mensaje": "Por favor, proporciona una o más reseñas del producto que deseas analizar."
       },
-      "ms": 3948
+      "ms": 741
     }
   ],
-  "respuesta": "Por favor, proporciona las reseñas de los clientes que deseas que analice para poder ayudarte.",
+  "respuesta": "Por favor, proporciona una o más reseñas del producto que deseas analizar.",
   "error": null,
-  "registro": "20261207-150009-f15a96ca.json",
+  "registro": "20261208-115104-e3444e02.json",
   "clasificacion": null
 }

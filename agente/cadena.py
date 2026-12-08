@@ -10,7 +10,7 @@ import json
 import time
 from typing import Any, Dict, List
 
-from agente.llm import ClienteGemini
+from agente.llm import ClienteConRespaldo
 from agente.registro import Traza
 
 # ------------------------------------------------------------- eslabón 1
@@ -74,7 +74,7 @@ def _resenas_numeradas(resenas: List[str], predicciones: List[Dict[str, Any]]) -
 
 
 def extraer_temas(resenas: List[str], clasificacion: Dict[str, Any],
-                  llm: ClienteGemini, traza: Traza) -> List[Dict[str, Any]]:
+                  llm: ClienteConRespaldo, traza: Traza) -> List[Dict[str, Any]]:
     """Eslabón 1."""
     inicio = time.perf_counter()
     entrada = _resenas_numeradas(resenas, clasificacion["predicciones"])
@@ -91,7 +91,7 @@ def extraer_temas(resenas: List[str], clasificacion: Dict[str, Any],
 
 
 def redactar(ruta: str, clasificacion: Dict[str, Any], temas: List[Dict[str, Any]],
-             llm: ClienteGemini, traza: Traza) -> str:
+             llm: ClienteConRespaldo, traza: Traza) -> str:
     """Eslabón 2: recibe la salida del eslabón 1."""
     inicio = time.perf_counter()
     if ruta == "analizar_una":

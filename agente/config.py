@@ -1,7 +1,9 @@
 """Configuración del agente, leída de variables de entorno o del archivo .env.
 
-Variables:
-  GEMINI_API_KEY    clave de Google AI Studio (obligatoria)
+Variables (hace falta al menos una de las dos claves):
+  GROQ_API_KEY      clave de Groq (si está, Groq es el modelo principal)
+  GROQ_MODELO       modelo de Groq (por defecto openai/gpt-oss-120b)
+  GEMINI_API_KEY    clave de Google AI Studio (respaldo si Groq falla, o principal si no hay Groq)
   GEMINI_MODELO     modelo de lenguaje (por defecto gemini-3.5-flash-lite)
   GEMINI_RAZONAMIENTO  nivel de razonamiento interno: minimal, low, medium o high (por defecto low)
   CLASIFICADOR_URL  dónde corre la API del primer parcial (por defecto http://127.0.0.1:8000)
@@ -39,6 +41,8 @@ class ConfigAgente:
     gemini_razonamiento: str
     clasificador_url: str
     carpeta_registros: Path
+    groq_api_key: str = ""
+    groq_modelo: str = "openai/gpt-oss-120b"
 
 
 def cargar_config() -> ConfigAgente:
@@ -49,4 +53,6 @@ def cargar_config() -> ConfigAgente:
         gemini_razonamiento=os.environ.get("GEMINI_RAZONAMIENTO", "low"),
         clasificador_url=os.environ.get("CLASIFICADOR_URL", "http://127.0.0.1:8000").rstrip("/"),
         carpeta_registros=Path(os.environ.get("AGENTE_REGISTROS", RAIZ / "registros")),
+        groq_api_key=os.environ.get("GROQ_API_KEY", ""),
+        groq_modelo=os.environ.get("GROQ_MODELO", "openai/gpt-oss-120b"),
     )

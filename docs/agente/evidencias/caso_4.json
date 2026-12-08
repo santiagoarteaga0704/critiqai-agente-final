@@ -1,9 +1,9 @@
 {
-  "id": "0b96cec5",
-  "fecha": "2026-12-07T15:00:28",
+  "id": "02ea4071",
+  "fecha": "2026-12-08T11:51:20",
   "solicitud": "Recomiéndame una laptop para programar",
   "ruta": "fuera_de_alcance",
-  "motivo_ruta": "La solicitud pide una recomendación de compra en lugar de analizar reseñas de productos.",
+  "motivo_ruta": "La solicitud es una recomendación de compra y no implica análisis de reseñas de productos.",
   "llamadas_herramientas": 0,
   "pasos": [
     {
@@ -18,15 +18,15 @@
       "nombre": "router: identificar intención",
       "salida": {
         "ruta": "fuera_de_alcance",
-        "motivo": "La solicitud pide una recomendación de compra en lugar de analizar reseñas de productos.",
+        "motivo": "La solicitud es una recomendación de compra y no implica análisis de reseñas de productos.",
         "resenas": [],
-        "mensaje": "Lo siento, no puedo recomendar productos, pero sí puedo ayudarte a analizar reseñas de clientes sobre artículos específicos."
+        "mensaje": "Solo puedo analizar reseñas de clientes y redactar informes o respuestas; no puedo recomendar productos."
       },
-      "ms": 3997
+      "ms": 929
     }
   ],
-  "respuesta": "Lo siento, no puedo recomendar productos, pero sí puedo ayudarte a analizar reseñas de clientes sobre artículos específicos.",
+  "respuesta": "Solo puedo analizar reseñas de clientes y redactar informes o respuestas; no puedo recomendar productos.",
   "error": null,
-  "registro": "20261207-150028-0b96cec5.json",
+  "registro": "20261208-115120-02ea4071.json",
   "clasificacion": null
 }

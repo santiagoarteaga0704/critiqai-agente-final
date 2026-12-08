@@ -1,9 +1,9 @@
 {
-  "id": "b0f8cced",
-  "fecha": "2026-12-07T15:00:47",
+  "id": "f423f0e3",
+  "fecha": "2026-12-08T11:51:36",
   "solicitud": "Analiza estas reseñas de mis audífonos:\n1. Llegaron rotos, el lado izquierdo no suena.\n2. Excelente sonido y muy cómodos, los recomiendo.\n3. Tardó tres semanas en llegar y la caja venía aplastada.\n4. Uno de los audífonos dejó de funcionar a los dos días.\n5. Muy buena relación calidad precio.",
   "ruta": "analizar_varias",
-  "motivo_ruta": "La solicitud contiene cinco reseñas de clientes para ser analizadas.",
+  "motivo_ruta": "El mensaje contiene cinco reseñas distintas, por lo que se debe analizar varias reseñas.",
   "llamadas_herramientas": 1,
   "pasos": [
     {
@@ -18,7 +18,7 @@
       "nombre": "router: identificar intención",
       "salida": {
         "ruta": "analizar_varias",
-        "motivo": "La solicitud contiene cinco reseñas de clientes para ser analizadas.",
+        "motivo": "El mensaje contiene cinco reseñas distintas, por lo que se debe analizar varias reseñas.",
         "resenas": [
           "Llegaron rotos, el lado izquierdo no suena.",
           "Excelente sonido y muy cómodos, los recomiendo.",
@@ -28,7 +28,7 @@
         ],
         "mensaje": ""
       },
-      "ms": 6249
+      "ms": 1129
     },
     {
       "n": 3,
@@ -53,7 +53,7 @@
           "Muy buena relación calidad precio."
         ]
       },
-      "ms": 2034,
+      "ms": 2050,
       "error": "No hay conexión con el clasificador en http://127.0.0.1:8999 (ConnectError)."
     },
     {
@@ -66,6 +66,6 @@
   ],
   "respuesta": "El servicio de clasificación de CritiqAI no está disponible en este momento, así que no puedo analizar las reseñas. Verifica que la API del clasificador esté encendida e inténtalo de nuevo.",
   "error": "No hay conexión con el clasificador en http://127.0.0.1:8999 (ConnectError).",
-  "registro": "20261207-150047-b0f8cced.json",
+  "registro": "20261208-115136-f423f0e3.json",
   "clasificacion": null
 }

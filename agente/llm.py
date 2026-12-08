@@ -1,11 +1,11 @@
-"""Cliente mínimo de Gemini (API REST de Google AI Studio) con httpx.
+"""Clientes mínimos de Groq y Gemini (API REST) con httpx.
 
 Se llama por HTTP en vez de usar el SDK para no sumar dependencias: httpx ya
 venía en requirements.txt por las pruebas de la API.
 """
 import json
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 import httpx
 
@@ -39,6 +39,7 @@ class ErrorLLM(RuntimeError):
 class ClienteGemini:
     def __init__(self, config: ConfigAgente, http: Optional[httpx.Client] = None):
         self.config = config
+        self.modelo = config.gemini_modelo
         self.http = http or httpx.Client(timeout=TIMEOUT_LLM)
 
     def generar(self, instrucciones: str, mensaje: str,
@@ -101,3 +102,75 @@ class ClienteGemini:
             return json.loads(texto)
         except json.JSONDecodeError:
             raise ErrorLLM("Gemini no devolvió JSON válido.") from None
+
+
+URL_GROQ = "https://api.groq.com/openai/v1/chat/completions"
+
+
+class ClienteGroq:
+    """Groq (API compatible con OpenAI). Mismo contrato que ClienteGemini.generar."""
+
+    def __init__(self, config: ConfigAgente, http: Optional[httpx.Client] = None):
+        self.config = config
+        self.modelo = config.groq_modelo
+        self.http = http or httpx.Client(timeout=TIMEOUT_LLM)
+
+    def generar(self, instrucciones: str, mensaje: str,
+                esquema: Optional[Dict[str, Any]] = None) -> Any:
+        cuerpo: Dict[str, Any] = {"model": self.modelo, "temperature": 0}
+        if esquema:
+            # El modo JSON de Groq no recibe el esquema: se le describe en las instrucciones.
+            instrucciones += ("\n\nResponde SOLO con un objeto JSON que siga este esquema: "
+                              + json.dumps(esquema, ensure_ascii=False))
+            cuerpo["response_format"] = {"type": "json_object"}
+        cuerpo["messages"] = [{"role": "system", "content": instrucciones},
+                              {"role": "user", "content": mensaje}]
+        for intento in range(REINTENTOS + 1):
+            try:
+                r = self.http.post(URL_GROQ, json=cuerpo,
+                                   headers={"Authorization": f"Bearer {self.config.groq_api_key}"})
+            except httpx.HTTPError as exc:
+                raise ErrorLLM(f"No se pudo contactar a Groq ({type(exc).__name__}).") from None
+            if r.status_code not in (429, 500, 503) or intento == REINTENTOS:
+                break
+            time.sleep(2.0 * (intento + 1))
+        if r.status_code != 200:
+            raise ErrorLLM(f"Groq respondió {r.status_code}: {r.text[:200]}")
+        try:
+            texto = r.json()["choices"][0]["message"]["content"].strip()
+        except (KeyError, IndexError, ValueError, AttributeError):
+            raise ErrorLLM("Groq devolvió una respuesta vacía.") from None
+        if not esquema:
+            return texto
+        try:
+            return json.loads(texto)
+        except json.JSONDecodeError:
+            raise ErrorLLM("Groq no devolvió JSON válido.") from None
+
+
+class ClienteConRespaldo:
+    """Prueba cada cliente en orden: si uno falla (límite, caída), pasa al siguiente."""
+
+    def __init__(self, clientes: List[Any]):
+        self.clientes = clientes
+        self.modelo = clientes[0].modelo
+
+    def generar(self, instrucciones: str, mensaje: str,
+                esquema: Optional[Dict[str, Any]] = None) -> Any:
+        errores = []
+        for cliente in self.clientes:
+            try:
+                return cliente.generar(instrucciones, mensaje, esquema)
+            except ErrorLLM as exc:
+                errores.append(str(exc))
+        raise ErrorLLM(" / ".join(errores))
+
+
+def crear_cliente(config: ConfigAgente) -> ClienteConRespaldo:
+    """Groq primero (si hay clave) y Gemini de respaldo."""
+    clientes: List[Any] = []
+    if config.groq_api_key:
+        clientes.append(ClienteGroq(config))
+    if config.gemini_api_key or not clientes:
+        clientes.append(ClienteGemini(config))
+    return ClienteConRespaldo(clientes)

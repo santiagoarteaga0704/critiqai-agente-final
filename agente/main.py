@@ -44,8 +44,9 @@ def salud():
     config = cargar_config()
     return {
         "estado": "ok",
-        "modelo_lenguaje": config.gemini_modelo,
-        "clave_configurada": bool(config.gemini_api_key),
+        "modelo_lenguaje": config.groq_modelo if config.groq_api_key else config.gemini_modelo,
+        "respaldo": config.gemini_modelo if config.groq_api_key and config.gemini_api_key else None,
+        "clave_configurada": bool(config.groq_api_key or config.gemini_api_key),
         "clasificador_url": config.clasificador_url,
     }
 

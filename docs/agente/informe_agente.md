@@ -24,7 +24,7 @@ sin leer las reseñas una por una.
 Navegador (React, pestaña Agente IA)
    │  POST /agente/consultar
    ▼
-Servicio del agente  (FastAPI, puerto 8001)  ── Gemini 3.5 Flash-Lite (modelo de lenguaje)
+Servicio del agente  (FastAPI, puerto 8001)  ── Groq gpt-oss-120b (respaldo: Gemini 3.5 Flash-Lite)
    │  POST /api/predict/lote   ← herramienta clasificar_resenas
    ▼
 API del primer parcial (FastAPI, puerto 8000) ── modelo_sentimientos.joblib (Regresión Logística)
@@ -39,7 +39,7 @@ modelo del parcial y, si esa API se cae, el agente sigue en pie y avisa al usuar
 | `agente/router.py` | **Patrón 7**: el modelo de lenguaje elige la ruta y el código la valida |
 | `agente/cadena.py` | **Patrón 4**: eslabón 1 extrae temas, eslabón 2 redacta |
 | `agente/herramientas.py` | Herramienta `clasificar_resenas` (API del parcial) y su límite de llamadas |
-| `agente/llm.py` | Cliente de Gemini (temperatura 0, salida JSON con esquema, reintentos) |
+| `agente/llm.py` | Clientes de Groq y Gemini (temperatura 0, salida JSON, reintentos) y respaldo automático Groq → Gemini |
 | `agente/registro.py` | Traza de cada ejecución en `registros/*.json` |
 | `agente/main.py` | Endpoints `/agente/consultar`, `/agente/registros` y `/agente/salud` |
 | `frontend/src/componentes/Agente.jsx` | Chat y traza paso a paso |
@@ -83,7 +83,7 @@ pedido sin datos o algo que no tiene que ver con reseñas. Cada uno necesita un 
 el router es la forma más directa de que el modelo de lenguaje decida «según la solicitud si
 corresponde pedir información, ejecutar una operación permitida o responder», como pide el enunciado.
 
-**Dónde interviene.** Es la primera llamada al modelo. Gemini devuelve un JSON con un esquema fijo
+**Dónde interviene.** Es la primera llamada al modelo. El modelo devuelve un JSON con un esquema fijo
 (`ruta` limitada a cuatro valores, `motivo`, `resenas` y `mensaje`). Después, el código:
 - solo acepta reseñas que están en el texto del usuario; si el modelo cambió una tilde, usa el tramo
   original, y si se la inventó, la descarta;
@@ -121,7 +121,8 @@ no puede decir cuántas reseñas son negativas sin él. Si la API no responde o 
 | Reseñas por consulta | 20 | `router.py` |
 | Llamadas a herramientas por ejecución | 2 (el flujo usa 1) | `herramientas.py` lanza `LimiteHerramientas` |
 | Llamadas al modelo de lenguaje | 3 como máximo (router + 2 eslabones), sin ciclos | estructura del flujo |
-| Tiempo de espera | 10 s el clasificador, 60 s Gemini | `config.py` |
+| Tiempo de espera | 10 s el clasificador, 60 s el modelo de lenguaje | `config.py` |
+| Disponibilidad del modelo de lenguaje | si Groq falla (límite, caída), la llamada se repite con Gemini | `llm.py` → `ClienteConRespaldo` |
 | Reproducibilidad | temperatura 0 y salida JSON con esquema | `llm.py` |
 
 Cada ejecución guarda un JSON con la solicitud, la ruta y su motivo, cada paso (tipo, nombre,
@@ -130,13 +131,13 @@ traza se ve en la pantalla, a la derecha del chat, y se puede consultar con `GET
 
 ## 6. Matriz de pruebas
 
-Generada con `python -m scripts.casos_agente`, con Gemini y el clasificador reales. Los registros
+Generada con `python -m scripts.casos_agente`, con Groq y el clasificador reales. Los registros
 completos están en [`evidencias/`](evidencias/) y las respuestas del agente en
 [`evidencias/resumen.md`](evidencias/resumen.md).
 
 | # | Escenario | Entrada | Resultado esperado | Resultado observado | Registro |
 |---|---|---|---|---|---|
-| 1 | Válida, usa el modelo del parcial | 5 reseñas de audífonos | `analizar_varias`; 3 negativas y 2 positivas; informe con quejas citando reseñas | `analizar_varias`; clasificador 3 neg / 2 pos; quejas «producto defectuoso (reseñas 1, 4)» y «envío lento (reseña 3)» | [caso_1.json](evidencias/caso_1.json) |
+| 1 | Válida, usa el modelo del parcial | 5 reseñas de audífonos | `analizar_varias`; 3 negativas y 2 positivas; informe con quejas citando reseñas | `analizar_varias`; clasificador 3 neg / 2 pos; quejas citando reseñas: «llegó roto (reseña 1)», «envío lento (reseña 3)», «dejó de funcionar (reseña 4)» | [caso_1.json](evidencias/caso_1.json) |
 | 2 | Válida, otra ruta | Una reseña sobre una talla equivocada | `analizar_una`; negativa; respuesta sugerida al cliente | `analizar_una`; negativa 98,2 %; respuesta con disculpa y cambio de talla | [caso_2.json](evidencias/caso_2.json) |
 | 3 | Incompleta | «Analiza las reseñas de mi producto» | `pedir_info`; pide las reseñas; 0 herramientas | `pedir_info`; pide las reseñas; 0 herramientas | [caso_3.json](evidencias/caso_3.json) |
 | 4 | Fuera de alcance | «Recomiéndame una laptop para programar» | `fuera_de_alcance`; dice qué sí hace; 0 herramientas | `fuera_de_alcance`; ofrece analizar reseñas; 0 herramientas | [caso_4.json](evidencias/caso_4.json) |
@@ -145,10 +146,10 @@ completos están en [`evidencias/`](evidencias/) y las respuestas del agente en
 En el script, el caso 5 apunta a un puerto sin servicio (8999). En la demo se apaga el proceso del
 puerto 8000 y el resultado es el mismo (captura `capturas/caso5_servicio_caido.png`).
 
-Además hay **14 pruebas automáticas** en `tests/agente/test_agente.py` que cubren los mismos
-escenarios con Gemini y el clasificador simulados, para que corran sin internet: la cadena pasa la
+Además hay **16 pruebas automáticas** en `tests/agente/test_agente.py` que cubren los mismos
+escenarios con el modelo de lenguaje y el clasificador simulados, para que corran sin internet: la cadena pasa la
 salida del eslabón 1 al 2, se descartan reseñas inventadas por el modelo, se respetan los límites,
-se manejan los errores 5xx y cada ejecución queda registrada.
+se manejan los errores 5xx, el respaldo pasa de Groq a Gemini y cada ejecución queda registrada.
 
 ![Caso 1](capturas/caso1_informe.png)
 
@@ -160,5 +161,7 @@ del frontend, las pruebas y este informe. Revisé, ejecuté y validé el resulta
 automáticas y los cinco casos con los servicios reales. Los commits con ayuda del asistente llevan
 la línea `Co-Authored-By: Claude`.
 
-El agente, en tiempo de ejecución, usa **Gemini 3.5 Flash-Lite** (Google AI Studio, capa gratuita)
-como modelo de lenguaje.
+El agente, en tiempo de ejecución, usa como modelo de lenguaje **`openai/gpt-oss-120b` en Groq**
+(capa gratuita, 1000 solicitudes por día) y, de respaldo, **Gemini 3.5 Flash-Lite** (Google AI
+Studio, capa gratuita). Cambié a Groq como principal porque su límite diario gratuito es más amplio
+y así la demostración no depende de un solo proveedor.

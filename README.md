@@ -14,15 +14,18 @@ modelo del primer parcial), las quejas y los elogios citando cada reseña y una 
 Con una sola reseña, sugiere qué responderle al cliente.
 
 - **Proyecto base:** tag [`entrega-final`](https://github.com/NowIose/Proyecto-Topicos-modelo-de-lenguaje-que-clasificador-de-emociones/tree/entrega-final)
-  (commit `3045eda`) del repositorio grupal. Los commits posteriores son del agente.
+  (commit `3045eda`) del repositorio grupal del primer parcial. El primer commit de este
+  repositorio importa esa versión tal cual; todos los commits posteriores son del agente.
 - **Patrones:** 7 · Router y especialistas (`agente/router.py`) y 4 · Prompt chaining (`agente/cadena.py`).
 - **Herramienta:** la API del parcial (`POST /api/predict/lote`), llamada por HTTP desde `agente/herramientas.py`.
-- **Modelo de lenguaje:** Gemini 3.5 Flash-Lite (Google AI Studio, capa gratuita).
+- **Modelo de lenguaje:** `openai/gpt-oss-120b` en **Groq** (principal) y **Gemini 3.5 Flash-Lite**
+  como respaldo automático: si Groq falla o llega a su límite, la misma llamada se repite con Gemini.
+  Basta con una de las dos claves; ambas son gratuitas.
 - **Informe técnico:** [`docs/agente/informe_agente.md`](docs/agente/informe_agente.md), con el diagrama,
   la justificación de los patrones, la matriz de pruebas y la declaración de uso de IA.
 
 ```
-React (pestaña «Agente IA») ──► Agente, puerto 8001 ──► Gemini (router + cadena)
+React (pestaña «Agente IA») ──► Agente, puerto 8001 ──► Groq, o Gemini de respaldo (router + cadena)
                                         └──────────► API del parcial, puerto 8000 ──► modelo .joblib
 ```
 
@@ -30,8 +33,10 @@ React (pestaña «Agente IA») ──► Agente, puerto 8001 ──► Gemini (r
 
 Después de la [instalación](#instalación-desde-cero):
 
-1. Saca una clave gratis en <https://aistudio.google.com/apikey>.
-2. Copia `.env.example` a `.env` y pega la clave en `GEMINI_API_KEY`.
+1. Saca una clave gratis de Groq en <https://console.groq.com/keys> (no pide tarjeta) y, si
+   quieres el respaldo, otra de Gemini en <https://aistudio.google.com/apikey>.
+2. Copia `.env.example` a `.env` y pega las claves en `GROQ_API_KEY` y `GEMINI_API_KEY`.
+   Con una sola de las dos también funciona.
 3. Levanta los tres procesos, cada uno en su terminal:
 
 ```bash
@@ -47,15 +52,44 @@ enviar las reseñas.
 
 ```bash
 python -m scripts.casos_agente     # corre los 5 casos y guarda docs/agente/evidencias/
-pytest tests/agente                # pruebas del agente (sin internet: Gemini y la API simulados)
+pytest tests/agente                # pruebas del agente (sin internet: el LLM y la API simulados)
+curl http://localhost:8001/agente/salud   # modelo en uso, respaldo y si hay clave configurada
 ```
 
 | Variable (`.env`) | Por defecto | Para qué |
 |---|---|---|
-| `GEMINI_API_KEY` | — | Clave de Google AI Studio (obligatoria) |
-| `GEMINI_MODELO` | `gemini-3.5-flash-lite` | Modelo de lenguaje |
+| `GROQ_API_KEY` | — | Clave de Groq (modelo principal) |
+| `GROQ_MODELO` | `openai/gpt-oss-120b` | Modelo de Groq |
+| `GEMINI_API_KEY` | — | Clave de Google AI Studio (respaldo, o principal si no hay clave de Groq) |
+| `GEMINI_MODELO` | `gemini-3.5-flash-lite` | Modelo de Gemini |
 | `GEMINI_RAZONAMIENTO` | `low` | Razonamiento interno del modelo: `minimal`, `low`, `medium` o `high` |
 | `CLASIFICADOR_URL` | `http://127.0.0.1:8000` | Dónde está la API del primer parcial |
+
+Hace falta al menos una de las dos claves. Límites gratuitos aproximados: Groq, 1000 solicitudes
+por día y 8000 tokens por minuto; Gemini Flash-Lite, 15 solicitudes por minuto. Cada informe usa
+3 llamadas al modelo.
+
+#### Endpoints del agente (puerto 8001)
+
+| Método | Ruta | Qué hace |
+|---|---|---|
+| POST | `/agente/consultar` | `{"solicitud": "..."}` devuelve la respuesta, la ruta elegida y la traza completa |
+| GET | `/agente/registros` | Últimas ejecuciones guardadas en `registros/` |
+| GET | `/agente/salud` | Modelo de lenguaje en uso, respaldo, clave configurada y URL del clasificador |
+
+#### Casos de prueba
+
+| # | Escenario | Entrada | Ruta | Qué se ve |
+|---|---|---|---|---|
+| 1 | Válida, usa el modelo del parcial | 5 reseñas de audífonos | `analizar_varias` | Informe: 3 negativas, quejas y elogios citando reseñas, recomendación |
+| 2 | Válida, otra ruta | 1 reseña de una talla equivocada | `analizar_una` | Sentimiento con confianza y respuesta sugerida al cliente |
+| 3 | Incompleta | «Analiza las reseñas de mi producto» | `pedir_info` | Pide las reseñas, no llama al clasificador |
+| 4 | Fuera de alcance | «Recomiéndame una laptop para programar» | `fuera_de_alcance` | Explica qué sí hace, no llama al clasificador |
+| 5 | Falla el servicio de predicción | Caso 1 con el puerto 8000 apagado | `analizar_varias` | Mensaje claro y el error en el registro |
+
+El detalle (entrada, esperado, observado y registro de cada caso) está en el
+[informe del agente](docs/agente/informe_agente.md#6-matriz-de-pruebas) y en
+[`docs/agente/evidencias/`](docs/agente/evidencias/).
 
 | Capa | Tecnología | Dónde |
 |---|---|---|
@@ -92,8 +126,8 @@ reimplementa ningún paso.
 Requisitos: **Python 3.11** y **Node.js 18 o superior**.
 
 ```bash
-git clone https://github.com/santiagoarteaga0704/critiqai-agente.git
-cd critiqai-agente
+git clone https://github.com/santiagoarteaga0704/critiqai-agente-final.git
+cd critiqai-agente-final
 
 # Entorno de Python
 python -m venv .venv
@@ -155,7 +189,7 @@ métricas. Después de reentrenar, reinicia `uvicorn` para que cargue el modelo 
 pytest
 ```
 
-Hay 248 pruebas: NLP (`tests/test_nlp.py`, `tests/test_preprocesador.py`), ML
+Hay 250 pruebas: NLP (`tests/test_nlp.py`, `tests/test_preprocesador.py`), ML
 (`tests/ml/`, incluido el entrenamiento de punta a punta), API (`tests/api/`) y agente
 (`tests/agente/`).
 
@@ -195,7 +229,7 @@ curl -X POST http://localhost:8000/api/predict \
 ## Estructura
 
 ```
-├── agente/              # agente de IA: router, cadena, herramienta, cliente de Gemini, registro
+├── agente/              # agente de IA: router, cadena, herramienta, clientes de Groq/Gemini, registro
 ├── api/                 # FastAPI: main.py (endpoints), esquemas.py (validación), servicio.py (modelo)
 ├── artifacts/           # modelo_sentimientos.joblib, metricas_modelo.json, comparacion_modelos.csv
 ├── db/                  # SQLite para historial persistente y feedback (database.py)
@@ -210,6 +244,8 @@ curl -X POST http://localhost:8000/api/predict \
 └── tests/
 ```
 
-## Equipo
+## Autoría
 
-Ver [`CONTRIBUCIONES.md`](CONTRIBUCIONES.md).
+- **Agente de IA (proyecto final, individual):** Santiago Arteaga (`santiagoarteaga0704`).
+- **Proyecto base (primer parcial, grupal):** ver [`CONTRIBUCIONES.md`](CONTRIBUCIONES.md) y el
+  historial del [repositorio grupal](https://github.com/NowIose/Proyecto-Topicos-modelo-de-lenguaje-que-clasificador-de-emociones).

@@ -1,6 +1,6 @@
 # Evidencias de los casos de prueba
 
-Generado con `python -m scripts.casos_agente` el 2026-12-07 15:00.
+Generado con `python -m scripts.casos_agente` el 2026-12-08 11:51.
 
 | # | Escenario | Entrada | Esperado | Observado | Registro | ¿Cumple? |
 |---|---|---|---|---|---|---|
@@ -14,28 +14,33 @@ Generado con `python -m scripts.casos_agente` el 2026-12-07 15:00.
 
 ### Caso 1
 
-**Resultado:** 3 de 5 reseñas son negativas.
-**Quejas principales:**
-* Producto defectuoso o roto (reseñas 1, 4)
-* Envío lento o mal estado (reseña 3)
-**Lo que valoran:**
-* Excelente sonido y comodidad (reseña 2)
-* Buena relación calidad precio (reseña 5)
-**Recomendación:** Revisa los controles de calidad antes de empaquetar y cambia de proveedor de envíos para evitar que los productos lleguen rotos o tarde.
+**Resultado:** 3 de 5 reseñas son negativas.  
+
+**Quejas principales:**  
+- Producto llegó roto (reseña 1)  
+- Envío lento (reseña 3)  
+- Caja aplastada (reseña 3)  
+- Audífono dejó de funcionar (reseña 4)  
+
+**Lo que valoran:**  
+- Excelente sonido y comodidad (reseña 2)  
+- Buena relación calidad‑precio (reseña 5)  
+
+**Recomendación:** Mejorar el embalaje y acelerar el proceso de envío para evitar productos dañados y demoras. Implementar controles de calidad antes del despacho.
 
 ### Caso 2
 
-**Resultado:** Reseña negativa (Confianza: 98.19%).
-**De qué habla:** El cliente expresa su inconformidad por haber recibido una talla incorrecta y por la falta de respuesta a sus mensajes.
-**Respuesta sugerida al cliente:** Lamentamos mucho los inconvenientes con tu pedido y la falta de comunicación previa. Nos importa mucho resolver esto, por favor contáctanos directamente para gestionar el cambio de talla de inmediato. ¡Estamos para ayudarte!
+**Resultado:** reseña negativa – confianza 98.19%  
+**De qué habla:** El cliente indica que recibió una talla incorrecta y que sus mensajes no fueron respondidos.  
+**Respuesta sugerida al cliente:** Lamentamos mucho que haya recibido una talla equivocada y que no haya obtenido respuesta a sus consultas. Por favor, contáctenos a través de nuestro correo support@tienda.com o por teléfono +34 123 456 789 para gestionar el cambio por la talla correcta y asegurarnos de que reciba la atención que merece. Estamos aquí para ayudarle y mejorar su experiencia.
 
 ### Caso 3
 
-Por favor, proporciona las reseñas de los clientes que deseas que analice para poder ayudarte.
+Por favor, proporciona una o más reseñas del producto que deseas analizar.
 
 ### Caso 4
 
-Lo siento, no puedo recomendar productos, pero sí puedo ayudarte a analizar reseñas de clientes sobre artículos específicos.
+Solo puedo analizar reseñas de clientes y redactar informes o respuestas; no puedo recomendar productos.
 
 ### Caso 5
 

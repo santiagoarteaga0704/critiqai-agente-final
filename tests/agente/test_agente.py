@@ -11,7 +11,7 @@ import pytest
 
 from agente.agente import MENSAJE_SERVICIO_CAIDO, Agente
 from agente.config import MAX_CARACTERES_SOLICITUD, MAX_RESENAS, ConfigAgente
-from agente.llm import ErrorLLM
+from agente.llm import ClienteConRespaldo, ErrorLLM
 
 RESENAS = ["Llegó roto, no funciona.", "Excelente calidad, lo recomiendo.", "Tardó un mes en llegar."]
 SOLICITUD = "Analiza estas reseñas:\n" + "\n".join(f"{i}. {r}" for i, r in enumerate(RESENAS, start=1))
@@ -183,6 +183,30 @@ def test_falla_del_modelo_de_lenguaje(config):
     assert "modelo de lenguaje" in r["respuesta"]
     assert r["error"] == "límite"
 
+
+
+# ------------------------------------------------- respaldo Groq -> Gemini
+class ClienteFijo:
+    def __init__(self, modelo, resultado):
+        self.modelo, self.resultado, self.llamadas = modelo, resultado, 0
+
+    def generar(self, instrucciones, mensaje, esquema=None):
+        self.llamadas += 1
+        if isinstance(self.resultado, Exception):
+            raise self.resultado
+        return self.resultado
+
+
+def test_si_groq_falla_responde_gemini():
+    groq, gemini = ClienteFijo("groq", ErrorLLM("Groq respondió 429")), ClienteFijo("gemini", "ok")
+    assert ClienteConRespaldo([groq, gemini]).generar("i", "m") == "ok"
+    assert (groq.llamadas, gemini.llamadas) == (1, 1)
+
+
+def test_si_fallan_los_dos_se_informan_ambos_errores():
+    cliente = ClienteConRespaldo([ClienteFijo("groq", ErrorLLM("A")), ClienteFijo("gemini", ErrorLLM("B"))])
+    with pytest.raises(ErrorLLM, match="A / B"):
+        cliente.generar("i", "m")
 
 # ------------------------------------------------- registro
 def test_cada_ejecucion_queda_registrada_en_json(config):

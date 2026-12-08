@@ -1,9 +1,9 @@
 {
-  "id": "c4576765",
-  "fecha": "2026-12-07T14:59:51",
+  "id": "366491a0",
+  "fecha": "2026-12-08T11:50:43",
   "solicitud": "Un cliente me dejó esto: \"La talla no corresponde, pedí M y me llegó una XL. Nadie responde los mensajes.\"",
   "ruta": "analizar_una",
-  "motivo_ruta": "La solicitud contiene exactamente una reseña de un cliente sobre un producto.",
+  "motivo_ruta": "El mensaje contiene exactamente una reseña del cliente para analizar",
   "llamadas_herramientas": 1,
   "pasos": [
     {
@@ -18,13 +18,13 @@
       "nombre": "router: identificar intención",
       "salida": {
         "ruta": "analizar_una",
-        "motivo": "La solicitud contiene exactamente una reseña de un cliente sobre un producto.",
+        "motivo": "El mensaje contiene exactamente una reseña del cliente para analizar",
         "resenas": [
           "La talla no corresponde, pedí M y me llegó una XL. Nadie responde los mensajes."
         ],
         "mensaje": ""
       },
-      "ms": 982
+      "ms": 3738
     },
     {
       "n": 3,
@@ -59,7 +59,7 @@
           }
         ]
       },
-      "ms": 48
+      "ms": 43
     },
     {
       "n": 5,
@@ -68,14 +68,14 @@
       "salida": {
         "temas": [
           {
-            "tema": "talla incorrecta recibida",
+            "tema": "talla incorrecta",
             "tipo": "queja",
             "resenas": [
               1
             ]
           },
           {
-            "tema": "falta de respuesta a mensajes",
+            "tema": "sin respuesta a mensajes",
             "tipo": "queja",
             "resenas": [
               1
@@ -83,7 +83,7 @@
           }
         ]
       },
-      "ms": 1027
+      "ms": 1180
     },
     {
       "n": 6,
@@ -94,14 +94,14 @@
         "confianza": 0.9819,
         "temas": [
           {
-            "tema": "talla incorrecta recibida",
+            "tema": "talla incorrecta",
             "tipo": "queja",
             "resenas": [
               1
             ]
           },
           {
-            "tema": "falta de respuesta a mensajes",
+            "tema": "sin respuesta a mensajes",
             "tipo": "queja",
             "resenas": [
               1
@@ -109,13 +109,13 @@
           }
         ]
       },
-      "salida": "**Resultado:** Reseña negativa (Confianza: 98.19%).\n**De qué habla:** El cliente expresa su inconformidad por haber recibido una talla incorrecta y por la falta de respuesta a sus mensajes.\n**Respuesta sugerida al cliente:** Lamentamos mucho los inconvenientes con tu pedido y la falta de comunicación previa. Nos importa mucho resolver esto, por favor contáctanos directamente para gestionar el cambio de talla de inmediato. ¡Estamos para ayudarte!",
-      "ms": 957
+      "salida": "**Resultado:** reseña negativa – confianza 98.19%  \n**De qué habla:** El cliente indica que recibió una talla incorrecta y que sus mensajes no fueron respondidos.  \n**Respuesta sugerida al cliente:** Lamentamos mucho que haya recibido una talla equivocada y que no haya obtenido respuesta a sus consultas. Por favor, contáctenos a través de nuestro correo support@tienda.com o por teléfono +34 123 456 789 para gestionar el cambio por la talla correcta y asegurarnos de que reciba la atención que merece. Estamos aquí para ayudarle y mejorar su experiencia.",
+      "ms": 1001
     }
   ],
-  "respuesta": "**Resultado:** Reseña negativa (Confianza: 98.19%).\n**De qué habla:** El cliente expresa su inconformidad por haber recibido una talla incorrecta y por la falta de respuesta a sus mensajes.\n**Respuesta sugerida al cliente:** Lamentamos mucho los inconvenientes con tu pedido y la falta de comunicación previa. Nos importa mucho resolver esto, por favor contáctanos directamente para gestionar el cambio de talla de inmediato. ¡Estamos para ayudarte!",
+  "respuesta": "**Resultado:** reseña negativa – confianza 98.19%  \n**De qué habla:** El cliente indica que recibió una talla incorrecta y que sus mensajes no fueron respondidos.  \n**Respuesta sugerida al cliente:** Lamentamos mucho que haya recibido una talla equivocada y que no haya obtenido respuesta a sus consultas. Por favor, contáctenos a través de nuestro correo support@tienda.com o por teléfono +34 123 456 789 para gestionar el cambio por la talla correcta y asegurarnos de que reciba la atención que merece. Estamos aquí para ayudarle y mejorar su experiencia.",
   "error": null,
-  "registro": "20261207-145951-c4576765.json",
+  "registro": "20261208-115043-366491a0.json",
   "clasificacion": {
     "total": 1,
     "resumen": {

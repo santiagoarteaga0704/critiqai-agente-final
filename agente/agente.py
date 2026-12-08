@@ -20,7 +20,7 @@ from agente.herramientas import (
     ServicioNoDisponible,
     clasificar_resenas,
 )
-from agente.llm import ClienteGemini, ErrorLLM
+from agente.llm import ClienteConRespaldo, ErrorLLM, crear_cliente
 from agente.registro import Traza
 from agente.router import decidir_ruta
 
@@ -31,10 +31,10 @@ MENSAJE_SERVICIO_CAIDO = (
 
 
 class Agente:
-    def __init__(self, config: Optional[ConfigAgente] = None, llm: Optional[ClienteGemini] = None,
+    def __init__(self, config: Optional[ConfigAgente] = None, llm: Optional[ClienteConRespaldo] = None,
                  http_clasificador: Optional[httpx.Client] = None, guardar_registros: bool = True):
         self.config = config or cargar_config()
-        self.llm = llm or ClienteGemini(self.config)
+        self.llm = llm or crear_cliente(self.config)
         self.http_clasificador = http_clasificador
         self.guardar_registros = guardar_registros
 
