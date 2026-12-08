@@ -73,7 +73,7 @@ por día y 8000 tokens por minuto; Gemini Flash-Lite, 15 solicitudes por minuto.
 
 | Método | Ruta | Qué hace |
 |---|---|---|
-| POST | `/agente/consultar` | `{"solicitud": "..."}` devuelve la respuesta, la ruta elegida y la traza completa |
+| POST | `/agente/consultar` | `{"mensaje": "..."}` devuelve la respuesta, la ruta elegida y la traza completa |
 | GET | `/agente/registros` | Últimas ejecuciones guardadas en `registros/` |
 | GET | `/agente/salud` | Modelo de lenguaje en uso, respaldo, clave configurada y URL del clasificador |
 
