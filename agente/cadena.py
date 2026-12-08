@@ -7,6 +7,7 @@ La salida del eslabón 1 es la entrada del eslabón 2. Entre ambos el código
 revisa que los temas citen reseñas que existen.
 """
 import json
+import re
 import time
 from typing import Any, Dict, List
 
@@ -50,7 +51,7 @@ identificados (con los números de reseña que los mencionan).
 
 Formato (Markdown, máximo 150 palabras):
 **Resultado:** X de N reseñas son negativas (usa exactamente los conteos recibidos).
-**Quejas principales:** lista con cada queja y entre paréntesis las reseñas que la citan, p. ej. (reseñas 1, 4).
+**Quejas principales:** lista con cada queja y entre paréntesis las reseñas que la citan: (reseña 2) si es una sola, (reseñas 1, 4) si son varias.
 **Lo que valoran:** lista breve de elogios con sus reseñas (si no hay, escribe "Sin elogios destacados").
 **Recomendación:** una o dos acciones concretas para el vendedor según la queja más repetida.
 No inventes datos que no estén en la entrada."""
@@ -64,6 +65,12 @@ Formato (Markdown, máximo 110 palabras):
 **Respuesta sugerida al cliente:** un mensaje cordial de 2 a 3 oraciones que el vendedor puede
 publicar; si es negativa, discúlpate y ofrece una solución concreta según la queja; si es positiva,
 agradece. No prometas reembolsos ni datos que no estén en la entrada."""
+
+
+def corregir_plural(texto: str) -> str:
+    """El modelo a veces escribe "(reseñas 2)": con un solo número va en singular, y al revés."""
+    texto = re.sub(r"\b([Rr])eseñas (\d+)\b(?!\s*(?:,|y\b|-|–))", r"\1eseña \2", texto)
+    return re.sub(r"\b([Rr])eseña (\d+)(?=\s*(?:,|y\b|-|–)\s*\d)", r"\1eseñas \2", texto)
 
 
 def _resenas_numeradas(resenas: List[str], predicciones: List[Dict[str, Any]]) -> str:
@@ -101,6 +108,6 @@ def redactar(ruta: str, clasificacion: Dict[str, Any], temas: List[Dict[str, Any
     else:
         datos = {"total": clasificacion["total"], "conteos": clasificacion["resumen"], "temas": temas}
         instrucciones, nombre = INSTRUCCIONES_INFORME, "cadena 2/2: redactar informe"
-    texto = llm.generar(instrucciones, json.dumps(datos, ensure_ascii=False))
+    texto = corregir_plural(llm.generar(instrucciones, json.dumps(datos, ensure_ascii=False)))
     traza.paso("llm", nombre, entrada=datos, salida=texto, inicio=inicio)
     return texto

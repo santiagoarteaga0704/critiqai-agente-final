@@ -146,7 +146,7 @@ completos están en [`evidencias/`](evidencias/) y las respuestas del agente en
 En el script, el caso 5 apunta a un puerto sin servicio (8999). En la demo se apaga el proceso del
 puerto 8000 y el resultado es el mismo (captura `capturas/caso5_servicio_caido.png`).
 
-Además hay **16 pruebas automáticas** en `tests/agente/test_agente.py` que cubren los mismos
+Además hay **17 pruebas automáticas** en `tests/agente/test_agente.py` que cubren los mismos
 escenarios con el modelo de lenguaje y el clasificador simulados, para que corran sin internet: la cadena pasa la
 salida del eslabón 1 al 2, se descartan reseñas inventadas por el modelo, se respetan los límites,
 se manejan los errores 5xx, el respaldo pasa de Groq a Gemini y cada ejecución queda registrada.

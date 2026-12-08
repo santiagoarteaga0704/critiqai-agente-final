@@ -11,6 +11,7 @@ import pytest
 
 from agente.agente import MENSAJE_SERVICIO_CAIDO, Agente
 from agente.config import MAX_CARACTERES_SOLICITUD, MAX_RESENAS, ConfigAgente
+from agente.cadena import corregir_plural
 from agente.llm import ClienteConRespaldo, ErrorLLM
 
 RESENAS = ["Llegó roto, no funciona.", "Excelente calidad, lo recomiendo.", "Tardó un mes en llegar."]
@@ -183,6 +184,14 @@ def test_falla_del_modelo_de_lenguaje(config):
     assert "modelo de lenguaje" in r["respuesta"]
     assert r["error"] == "límite"
 
+
+
+def test_plural_de_resena_segun_cuantas_cita():
+    texto = ("**Resultado:** 4 de 6 reseñas son negativas\n- tamaño (reseñas 2)\n- imán (reseña 1, 4)\n"
+             "- belleza (reseñas 3, 5)\n- precio (reseña 1)\n- envío (reseña 2 y 3)")
+    assert corregir_plural(texto) == ("**Resultado:** 4 de 6 reseñas son negativas\n- tamaño (reseña 2)\n"
+                                      "- imán (reseñas 1, 4)\n- belleza (reseñas 3, 5)\n- precio (reseña 1)\n"
+                                      "- envío (reseñas 2 y 3)")
 
 
 # ------------------------------------------------- respaldo Groq -> Gemini

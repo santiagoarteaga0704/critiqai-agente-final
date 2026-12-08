@@ -189,7 +189,7 @@ métricas. Después de reentrenar, reinicia `uvicorn` para que cargue el modelo 
 pytest
 ```
 
-Hay 250 pruebas: NLP (`tests/test_nlp.py`, `tests/test_preprocesador.py`), ML
+Hay 251 pruebas: NLP (`tests/test_nlp.py`, `tests/test_preprocesador.py`), ML
 (`tests/ml/`, incluido el entrenamiento de punta a punta), API (`tests/api/`) y agente
 (`tests/agente/`).
 
